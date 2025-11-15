@@ -1,0 +1,272 @@
+/* === Kanban - Projeto_Scrum1011 (Dark Elegant Theme) === */
+:root {
+  --bg: #0f172a;         /* azul petróleo escuro */
+  --board-bg: #1e293b;   /* fundo das colunas */
+  --card: #273449;       /* cards e painéis */
+  --primary: #60a5fa;    /* azul vivo */
+  --primary-dark: #3b82f6;
+  --secondary: #cbd5e1;  /* cinza claro do texto */
+  --danger: #f87171;
+  --border: #334155;
+  --radius: 12px;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --font: "Poppins", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--secondary);
+  line-height: 1.5;
+}
+
+/* === Topbar === */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #1e293b;
+  box-shadow: var(--shadow);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.actions button {
+  margin-left: 8px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #334155;
+  color: var(--secondary);
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: 500;
+}
+
+.actions button:hover {
+  background: var(--primary-dark);
+  color: #fff;
+  transform: scale(1.03);
+}
+
+/* === Layout principal === */
+.container {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  align-items: flex-start;
+}
+
+.board {
+  display: flex;
+  gap: 1.5rem;
+  flex: 1;
+  min-height: 70vh;
+  overflow-x: auto;
+  background: var(--board-bg);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* === Colunas === */
+.column {
+  background: var(--card);
+  min-width: 280px;
+  max-width: 340px;
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: 0.2s;
+}
+
+.column:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.col-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.col-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.col-count {
+  background: rgba(96, 165, 250, 0.15);
+  color: var(--primary);
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* === Tarefas === */
+.task-list {
+  min-height: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  background: #334155;
+  border: 1px solid var(--border);
+  cursor: grab;
+  transition: 0.2s ease;
+}
+
+.task:hover {
+  background: #3b4a63;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  transform: scale(1.02);
+}
+
+.task.dragging {
+  opacity: 0.6;
+  transform: rotate(1deg) scale(1.03);
+}
+
+.task-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+}
+
+.task-desc {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-top: 0.3rem;
+  white-space: pre-wrap;
+}
+
+.task-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.task-actions button {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--secondary);
+  transition: 0.2s;
+}
+
+.task-actions button:hover {
+  color: var(--primary);
+  transform: scale(1.15);
+}
+
+/* === Painel lateral === */
+.panel {
+  width: 300px;
+  background: var(--card);
+  padding: 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  height: fit-content;
+  position: sticky;
+  top: 5rem;
+  border: 1px solid var(--border);
+}
+
+.panel h2, .panel h3 {
+  margin: 0.8rem 0;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.panel input, .panel textarea, .panel select {
+  width: 100%;
+  padding: 0.7rem;
+  margin-bottom: 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  background: #1e293b;
+  color: #e2e8f0;
+  outline: none;
+  transition: 0.2s;
+}
+
+.panel input:focus, .panel textarea:focus, .panel select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.panel button {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 0.5rem;
+  border-radius: 10px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.panel button:not(.danger) {
+  background: var(--primary);
+  color: #fff;
+}
+
+.panel button:not(.danger):hover {
+  background: var(--primary-dark);
+}
+
+.panel .danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.panel .danger:hover {
+  background: #dc2626;
+}
+
+/* === Responsividade === */
+@media (max-width: 980px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .panel {
+    width: 100%;
+    position: static;
+  }
+
+  .board {
+    flex-direction: column;
+    min-height: auto;
+  }
+}

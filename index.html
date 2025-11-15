@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kanban - Protótipo (Client-side)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Kanban • Protótipo</h1>
+    <div class="actions">
+      <button id="btn-export" title="Exportar JSON">Exportar</button>
+      <button id="btn-import" title="Importar JSON">Importar</button>
+      <input id="file-input" type="file" accept="application/json" style="display:none">
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="board" id="board"></section>
+
+    <aside class="panel">
+      <h2>Nova tarefa</h2>
+      <input id="task-title" placeholder="Título da tarefa" />
+      <textarea id="task-desc" placeholder="Descrição (opcional)" rows="5"></textarea>
+      <label for="task-column">Coluna</label>
+      <select id="task-column"></select>
+      <button id="create-task">Adicionar</button>
+
+      <hr>
+
+      <h3>Buscar</h3>
+      <input id="search" placeholder="Pesquisar título/descrição" />
+
+      <h3>Reset</h3>
+      <button id="reset-data" class="danger">Resetar para dados iniciais</button>
+    </aside>
+  </main>
+
+  <template id="col-template">
+    <div class="column">
+      <div class="col-header">
+        <h3 class="col-title"></h3>
+        <div class="col-count">0</div>
+      </div>
+      <div class="task-list" data-column-id=""></div>
+      <div class="col-footer"></div>
+    </div>
+  </template>
+
+  <template id="task-template">
+    <article class="task" draggable="true">
+      <div class="task-main">
+        <div class="task-title"></div>
+        <div class="task-desc"></div>
+      </div>
+      <div class="task-actions">
+        <button class="btn-edit" title="Editar">✏️</button>
+        <button class="btn-delete" title="Excluir">🗑️</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
